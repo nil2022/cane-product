@@ -3,9 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/dev.mjs",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "db:migrate": "node scripts/migrate-contact.mjs",
+    "check:contact": "node scripts/check-contact.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

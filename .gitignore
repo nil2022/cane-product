@@ -1,5 +1,6 @@
 node_modules/
 .next/
+.next-dev/
 .sites-checkout/
 data/
 .env*.local

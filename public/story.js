@@ -248,7 +248,12 @@ form.onsubmit=async e=>{
  button.disabled=true;statusLine.textContent='Sending…'
  try{
   const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-  if(r.status===429){statusLine.textContent='Please wait a minute before sending again.';return}
+  if(r.status===429){
+   const seconds=Math.max(1,Number(r.headers.get('Retry-After'))||60)
+   const minutes=Math.ceil(seconds/60)
+   statusLine.textContent=`Too many enquiries. Please try again in about ${minutes} ${minutes===1?'minute':'minutes'}.`
+   return
+  }
   if(!r.ok||!(await r.json()).saved)throw Error()
   form.reset();statusLine.textContent='Thanks! Your enquiry has been received.'
  }catch{statusLine.textContent='Could not save your enquiry. Please check your details and try again.'}

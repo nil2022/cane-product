@@ -42,12 +42,15 @@ Wheel and touch input add momentum to the story navigation. Chapter buttons jump
 - `public/style.css` contains the responsive design.
 - `app/api/contact/route.js` validates and saves enquiries in PostgreSQL.
 - `db/001_create_enquiries.sql` creates the contact enquiry table and lookup index.
+- `db/002_contact_rate_limit.sql` adds the sliding window limit and database function.
 
 ## PostgreSQL setup for the contact form
 
 1. Connect a PostgreSQL database to the Vercel project. The API reads the pooled `DATABASE_URL` variable, or `POSTGRES_URL` when `DATABASE_URL` is absent. The other database variables listed by Vercel are not needed by this API.
-2. Run `db/001_create_enquiries.sql` once in the database SQL editor before accepting submissions.
+2. Run `npm run db:migrate` with database credentials available. This applies `db/001_create_enquiries.sql` and `db/002_contact_rate_limit.sql` safely on repeat runs.
 3. For local development, copy `.env.example` to `.env.local` and set `DATABASE_URL` to a valid connection URL. Keep the real URL out of Git.
 4. Deploy the Next.js project after its database environment variables are available. Set `NEXT_PUBLIC_SITE_URL` to the deployed Next.js URL for correct canonical and social links.
 
-The server validates the form data and uses a parameterized SQL query. A submission from the same email within one minute returns a rate limit response. Contact details are only sent to the server route and are not exposed through a public read endpoint. If the database is unavailable or the table has not been created, the form reports a save failure rather than claiming success.
+The server validates the form data and uses a parameterized SQL query. The database atomically limits accepted enquiries to 3 per email in a rolling hour and 5 per IP in a rolling 10 minutes on Vercel. IP addresses are stored only as hashes in the rate limit table. A limited request gets HTTP 429 with a `Retry-After` header, and the form shows the approximate wait. A filled hidden honeypot field gets a generic success response without saving an enquiry. Contact details are not exposed through a public read endpoint. If the database is unavailable or the migration has not been run, the form reports a save failure rather than claiming success.
+
+Run `npm run check:contact` to verify saving, both limits, and honeypot behavior against the configured database. It uses temporary enquiries and removes them afterward.
