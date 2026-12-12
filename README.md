@@ -21,7 +21,7 @@ Open [http://localhost:3000](http://localhost:3000). For a production build, run
 | Styling | CSS | Responsive layout, typography, chapter overlays, and contact section |
 | Animation | GSAP and ScrollTrigger | Map scrolling to the story timeline and animate text and overlays |
 | Visual sequence | HTML Canvas 2D, WebP frames | Draw the sugarcane and bottle sequence as the visitor scrolls |
-| Contact storage | Next.js Node.js route, JSON Lines file | Save local enquiries in `data/enquiries.jsonl` |
+| Contact storage | Next.js Node.js route, Neon serverless PostgreSQL driver | Save enquiries in PostgreSQL |
 
 GSAP and ScrollTrigger are included as files in `public/`. They are loaded in order by `app/story-scripts.jsx` after React mounts the page.
 
@@ -40,8 +40,14 @@ Wheel and touch input add momentum to the story navigation. Chapter buttons jump
 - `app/story-scripts.jsx` loads the animation scripts after hydration.
 - `public/story.js` contains canvas rendering, the animation timeline, navigation, and form behavior.
 - `public/style.css` contains the responsive design.
-- `app/api/contact/route.js` validates and saves enquiries locally.
+- `app/api/contact/route.js` validates and saves enquiries in PostgreSQL.
+- `db/001_create_enquiries.sql` creates the contact enquiry table and lookup index.
 
-## Contact form storage
+## PostgreSQL setup for the contact form
 
-The local API appends valid enquiries to `data/enquiries.jsonl`. That directory is ignored by Git. Duplicate submissions from the same email are limited for one minute within a running server process. A deployment needs persistent writable storage if enquiries must survive restarts or run across multiple server instances. The original ChatGPT Site uses its cloud database for enquiries.
+1. Connect a PostgreSQL database to the Vercel project. The API reads the pooled `DATABASE_URL` variable, or `POSTGRES_URL` when `DATABASE_URL` is absent. The other database variables listed by Vercel are not needed by this API.
+2. Run `db/001_create_enquiries.sql` once in the database SQL editor before accepting submissions.
+3. For local development, copy `.env.example` to `.env.local` and set `DATABASE_URL` to a valid connection URL. Keep the real URL out of Git.
+4. Deploy the Next.js project after its database environment variables are available. Set `NEXT_PUBLIC_SITE_URL` to the deployed Next.js URL for correct canonical and social links.
+
+The server validates the form data and uses a parameterized SQL query. A submission from the same email within one minute returns a rate limit response. Contact details are only sent to the server route and are not exposed through a public read endpoint. If the database is unavailable or the table has not been created, the form reports a save failure rather than claiming success.
