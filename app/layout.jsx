@@ -1,0 +1,2 @@
+export const metadata = { title: 'Cane. — Sweet by Nature', description: 'Fresh sugarcane juice by Cane.' }
+export default function RootLayout({ children }) { return <html lang="en"><head><link rel="preload" as="image" href="/frames/5.webp"/><link rel="stylesheet" href="/style.css"/><script defer src="/gsap.min.js"/><script defer src="/ScrollTrigger.min.js"/><script defer src="/story.js"/></head><body>{children}</body></html> }
