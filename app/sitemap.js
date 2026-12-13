@@ -1,9 +1,11 @@
-const siteUrl = process.env.SITE_URL;
+import { siteUrl } from "../lib/site";
+
 export default function sitemap() {
   return [
     {
       url: siteUrl,
-      changeFrequency: 'monthly',
+      lastModified: new Date(),
+      changeFrequency: "monthly",
       priority: 1,
       images: [`${siteUrl}/og-image.jpg`],
     },
