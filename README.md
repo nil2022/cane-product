@@ -49,7 +49,7 @@ Wheel and touch input add momentum to the story navigation. Chapter buttons jump
 1. Connect a PostgreSQL database to the Vercel project. The API reads the pooled `DATABASE_URL` variable, or `POSTGRES_URL` when `DATABASE_URL` is absent. The other database variables listed by Vercel are not needed by this API.
 2. Run `npm run db:migrate` with database credentials available. This applies `db/001_create_enquiries.sql` and `db/002_contact_rate_limit.sql` safely on repeat runs.
 3. For local development, copy `.env.example` to `.env.local` and set `DATABASE_URL` to a valid connection URL. Keep the real URL out of Git.
-4. Deploy the Next.js project after its database environment variables are available. Set `NEXT_PUBLIC_SITE_URL` to the deployed Next.js URL for correct canonical and social links.
+4. Deploy the Next.js project after its database environment variables are available. Set `SITE_URL` to the deployed Next.js URL for correct canonical and social links.
 
 The server validates the form data and uses a parameterized SQL query. The database atomically limits accepted enquiries to 3 per email in a rolling hour and 5 per IP in a rolling 10 minutes on Vercel. IP addresses are stored only as hashes in the rate limit table. A limited request gets HTTP 429 with a `Retry-After` header, and the form shows the approximate wait. A filled hidden honeypot field gets a generic success response without saving an enquiry. Contact details are not exposed through a public read endpoint. If the database is unavailable or the migration has not been run, the form reports a save failure rather than claiming success.
 

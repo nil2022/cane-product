@@ -1,7 +1,5 @@
 import { Analytics } from "@vercel/analytics/next";
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://cane-launch.afloatchili33.chatgpt.site";
+const siteUrl = process.env.SITE_URL;
 const title = "Cane. — Sweet by Nature";
 const description =
   "Freshly pressed sugarcane juice. Follow the journey from cane to your first sip.";
