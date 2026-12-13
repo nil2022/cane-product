@@ -19,25 +19,12 @@
         <div class="shade"></div>
         <header>
           <button class="logo" aria-label="Cane home">
-            <svg viewBox="0 0 80 52" aria-hidden="true">
-              <defs>
-                <mask id="cane-leaf-veins">
-                  <rect width="80" height="52" fill="#fff" />
-                  <path d="M34 34c-5-7-9-12-13-17" stroke="#000" stroke-width="1.6" stroke-linecap="round" />
-                  <path d="M40 31c6-10 14-18 24-23" stroke="#000" stroke-width="2" stroke-linecap="round" />
-                </mask>
-              </defs>
-              <g fill="var(--leaf,#468808)" mask="url(#cane-leaf-veins)">
-                <path d="M29 50c1-9 4-16 9-22l4 2c-4 6-7 12-8 21z" />
-                <path d="M36 36C24 35 16 26 17 12c12 2 20 11 19 24z" />
-                <path d="M39 34C38 17 50 5 72 2c-3 21-15 32-33 32z" />
-              </g>
-            </svg>Cane.
+            <span class="brand-image"><img src="/cane-logo.png" alt="" /></span>
           </button>
           <div class="links" role="navigation" aria-label="Main menu">
             <button data-go="0">Our story</button
             ><button data-go="1">The process</button
-            ><button data-go="3">Our juice</button
+            ><button data-products>Our juice</button
             ><button data-contact>Contact</button>
           </div>
           <button class="toggle" aria-label="Open menu" aria-expanded="false">
@@ -77,7 +64,7 @@
           </div>
           <div class="action">
             <b>Sugarcane juice</b
-            ><strong>₹60 <span>Introductory Price</span></strong>
+            ><strong>₹49 <span>per 200 ml</span></strong>
             <p class="tagline">
               Your thirst deserves better.<span>Your wallet does too.</span>
             </p>
@@ -101,6 +88,7 @@
           ><button>The pour</button><button>The bottle</button
           ><button>The twist</button><button>First sip</button
           ><button>The finish</button
+          ><button data-products>Our products</button
           ><button data-contact aria-label="Contact us">
             <span>Contact</span
             ><svg
@@ -118,23 +106,52 @@
         </nav>
       </div>
     </main>
+    <section id="products" aria-labelledby="productsTitle">
+      <div class="products-heading">
+        <div>
+          <div class="products-brand" aria-label="Cane.">
+            <span class="brand-image"><img src="/cane-logo.png" alt="" /></span>
+          </div>
+          <small>Our products</small>
+          <h2 id="productsTitle">Fresh from <br />the press<span>.</span></h2>
+        </div>
+        <p>Pick your sip. Made for fresh moments and good company.</p>
+      </div>
+      <div class="products-grid">
+        <article class="product-card">
+          <div class="product-photo original" role="img" aria-label="Bottle of Cane. sugarcane juice beside fresh sugarcane stalks"></div>
+          <div class="product-details">
+            <span class="product-badge available">Available now</span>
+            <h3>Original Cane<span>.</span></h3>
+            <p>Fresh sugarcane juice. Sweet by nature.</p>
+            <strong class="product-price"><span>₹49 <span class="product-unit">/ 200 ml</span></span><small>Introductory price</small></strong>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-photo lime" role="img" aria-label="Illustration of Cane. sugarcane juice with lime"></div>
+          <div class="product-details">
+            <span class="product-badge upcoming">Will be available shortly</span>
+            <h3>Lime Twist<span>.</span></h3>
+            <p>Fresh sugarcane juice with a lively squeeze of lime. Crisp, citrusy and naturally sweet.</p>
+            <span class="product-launch">Launching shortly</span>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="product-photo ginger" role="img" aria-label="Illustration of Cane. sugarcane juice with ginger"></div>
+          <div class="product-details">
+            <span class="product-badge upcoming">Will be available shortly</span>
+            <h3>Ginger Kick<span>.</span></h3>
+            <p>Fresh sugarcane juice with the warm zing of ginger. Bright, smooth and refreshing.</p>
+            <span class="product-launch">Launching shortly</span>
+          </div>
+        </article>
+      </div>
+      <button class="products-contact pill" data-contact>Ask us about Cane.</button>
+    </section>
     <section id="contact" aria-labelledby="contactTitle">
       <div class="contact-copy">
         <button class="logo contact-logo" data-go="0" aria-label="Cane home">
-          <svg viewBox="0 0 80 52" aria-hidden="true">
-            <defs>
-              <mask id="contact-cane-leaf-veins">
-                <rect width="80" height="52" fill="#fff" />
-                <path d="M34 34c-5-7-9-12-13-17" stroke="#000" stroke-width="1.6" stroke-linecap="round" />
-                <path d="M40 31c6-10 14-18 24-23" stroke="#000" stroke-width="2" stroke-linecap="round" />
-              </mask>
-            </defs>
-            <g fill="var(--leaf,#468808)" mask="url(#contact-cane-leaf-veins)">
-              <path d="M29 50c1-9 4-16 9-22l4 2c-4 6-7 12-8 21z" />
-              <path d="M36 36C24 35 16 26 17 12c12 2 20 11 19 24z" />
-              <path d="M39 34C38 17 50 5 72 2c-3 21-15 32-33 32z" />
-            </g>
-          </svg>Cane.
+          <span class="brand-image"><img src="/cane-logo.png" alt="" /></span>
         </button>
         <h2 id="contactTitle">Get in touch.</h2>
         <p>

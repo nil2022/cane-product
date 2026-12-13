@@ -1,6 +1,6 @@
 # Cane. — Sweet by Nature
 
-Cane. is a product website for fresh sugarcane juice. Its main experience is a scroll driven visual story that follows sugarcane through the press, the pour, the bottle, and the first sip. The page presents an introductory price of ₹60 and includes a contact form for product questions, bulk orders, café stocking, events, and feedback.
+Cane. is a product website for fresh sugarcane juice. Its main experience is a scroll driven visual story that follows sugarcane through the press, the pour, the bottle, and the first sip. A product section follows the story before the contact form. Original Cane. has an introductory price of ₹49 per 200 ml. Lime Twist and Ginger Kick are marked as launching shortly.
 
 This repository is the local Next.js version of the **Cane. Freshly Pressed** ChatGPT Site.
 
@@ -28,6 +28,8 @@ GSAP and ScrollTrigger are included as files in `public/`. They are loaded in or
 ## How the animation works
 
 `public/story.js` creates a GSAP timeline linked to ScrollTrigger. Scroll position selects a frame of the product film and controls the chapter text, shading, and bottle price reveal. The scene is drawn on a `<canvas>` so it can track the current frame in either scroll direction.
+
+The product listing has its own ScrollTrigger reveal as its heading and cards enter the viewport. The “Our juice” menu button scrolls directly to this section.
 
 Frames are packed into `public/sequence.bin` and `public/garden.bin`. The script reads the relevant byte range, decodes it with `createImageBitmap()`, and keeps a small nearby frame cache. `public/frames/5.webp` provides the first visible frame while the sequence loads. The canvas adjusts to screen size through `ResizeObserver`, with crop handling for portrait screens.
 

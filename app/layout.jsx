@@ -102,7 +102,7 @@ const jsonLd = {
         "@type": "Offer",
         url: siteUrl,
         priceCurrency: "INR",
-        price: "60",
+        price: "49",
         availability: "https://schema.org/InStock",
       },
     },

@@ -1,7 +1,7 @@
 history.scrollRestoration="manual";window.scrollTo(0,0)
 gsap.registerPlugin(ScrollTrigger)
 const $=s=>document.querySelector(s), stage=$('.stage'),canvas=$('canvas'),ctx=canvas.getContext('2d')
-const nav=[...document.querySelectorAll('nav button:not([data-contact])')],marks=[0,67,130,211,337,417,520],end=530
+const nav=[...document.querySelectorAll('nav button:not([data-contact]):not([data-products])')],marks=[0,67,130,211,337,417,520],end=530
 nav.forEach((btn,i)=>{const num=document.createElement('span');num.className='num';num.setAttribute('aria-hidden','true');num.textContent='0'+(i+1);btn.append(num)})
 const cache=new Map(),pending=new Set(),state={f:5},reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 let goal=5,shown=-1,dir=1,raf=0
@@ -124,7 +124,7 @@ function update(){
  nav.forEach((btn,i)=>btn.style.setProperty('--p',clamp((f-[5,52,102,171,268,374,459][i])/[47,50,69,97,106,85,71][i])))
  if(typeof updateActiveNav==='function')updateActiveNav()
 }
-const contact=$('#contact'),menu=$('.links'),toggle=$('.toggle'),menuItems=[...menu.querySelectorAll('button')]
+const contact=$('#contact'),products=$('#products'),menu=$('.links'),toggle=$('.toggle'),menuItems=[...menu.querySelectorAll('button')]
 function updateActiveNav(){
  const inContact=contact.getBoundingClientRect().top<=innerHeight*0.5
  const activeIdx=inContact?3:state.f<52?0:state.f<171?1:2
@@ -242,6 +242,15 @@ if(!reduce){
  document.addEventListener('visibilitychange',halt)
 }
 function closeMenu(){menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';toggle.setAttribute('aria-label','Open menu')}
+if(products&&!reduce){
+ products.classList.add('motion-ready')
+ for(const element of [products.querySelector('.products-heading'),...products.querySelectorAll('.product-card')]){
+  gsap.to(element,{opacity:1,y:0,ease:'none',scrollTrigger:{trigger:element,start:'top 90%',end:'top 58%',scrub:.6}})
+ }
+}
+document.querySelectorAll('[data-products]').forEach(b=>b.onclick=()=>{
+ halt();closeMenu();products.scrollIntoView({behavior:reduce?'instant':'smooth',block:'start'})
+})
 toggle.onclick=()=>{
  if(menu.classList.contains('open'))return closeMenu()
  halt();menu.classList.add('open');toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Close menu');toggle.textContent='×'

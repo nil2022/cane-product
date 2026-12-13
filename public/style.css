@@ -84,6 +84,26 @@ header {
   height: auto;
   margin-bottom: -0.04em;
 }
+.brand-image {
+  display: block;
+  position: relative;
+  width: var(--brand-width, 130px);
+  aspect-ratio: 1236 / 716;
+  overflow: hidden;
+  flex: none;
+}
+.brand-image img {
+  position: absolute;
+  width: 140.05%;
+  max-width: none;
+  height: auto;
+  left: -19.58%;
+  top: -7.82%;
+}
+header .logo { --brand-width: clamp(96px, 9vw, 156px); }
+.stage.past-step1:not(.light) header .brand-image img {
+  filter: brightness(0) invert(1);
+}
 .pill {
   border-radius: 60px;
   background: var(--ink);
@@ -609,6 +629,7 @@ textarea {
   --leaf: #468808;
   color: #194E16;
   margin-bottom: 28px;
+  --brand-width: clamp(125px, 12vw, 175px);
 }
 .contact-copy small {
   margin-bottom: 24px;
@@ -998,5 +1019,154 @@ textarea {
         #f2efdfee 52%,
         transparent 100%
       );
+  }
+}
+
+#products {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(72px, 9vw, 140px) max(5vw, 24px) clamp(72px, 8vw, 120px);
+  background: #fffaf0;
+  color: #123d20;
+  overflow: hidden;
+}
+.products-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 32px;
+  margin-bottom: clamp(32px, 4vw, 64px);
+}
+.products-heading small {
+  color: #397038;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+.products-brand {
+  display: block;
+  --brand-width: clamp(120px, 10vw, 155px);
+  margin-bottom: 18px;
+}
+.products-heading h2 {
+  font-size: clamp(52px, 7.2vw, 120px);
+  line-height: 0.93;
+  letter-spacing: -0.065em;
+}
+.products-heading h2 span,
+.product-details h3 span {
+  color: #e5c218;
+}
+.products-heading > p {
+  max-width: 24ch;
+  margin: 0 0 0.3em;
+  font: 500 clamp(18px, 1.8vw, 26px)/1.4 Arial, sans-serif;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 28px);
+}
+.product-card {
+  min-width: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #eef0dd;
+  box-shadow: 0 18px 42px #123d2012;
+}
+.product-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-image: url('/cane-products-branded.png');
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+}
+.product-photo.original { background-position: left center; }
+.product-photo.lime { background-position: center center; }
+.product-photo.ginger { background-position: right center; }
+.product-details {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  min-height: 245px;
+  padding: clamp(22px, 2.4vw, 36px);
+}
+.product-badge {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 100px;
+  background: #fffaf0;
+  font: 700 14px Arial, sans-serif;
+}
+.product-badge.available { background: #f5d34d; }
+.product-badge.upcoming {
+  background: #fffaf0;
+  color: #285d2a;
+  white-space: normal;
+  max-width: 100%;
+  line-height: 1.25;
+}
+.product-details h3 {
+  margin: 20px 0 8px;
+  font-size: clamp(30px, 3vw, 52px);
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+.product-details p {
+  margin: 0 0 20px;
+  font: 16px/1.5 Arial, sans-serif;
+}
+.product-details strong {
+  margin-top: auto;
+  font-size: clamp(28px, 2.5vw, 40px);
+}
+.product-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+.product-unit {
+  font: 700 clamp(15px, 1.4vw, 20px)/1 Arial, sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.product-details strong small {
+  display: block;
+  margin: 6px 0 0;
+  font: 600 14px Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.product-launch {
+  margin-top: auto;
+  font: 700 clamp(17px, 1.6vw, 21px)/1.3 Arial, sans-serif;
+  color: #397038;
+}
+.product-note {
+  margin-top: auto;
+  font: 700 14px Arial, sans-serif;
+  color: #4c7447;
+}
+.products-contact { margin-top: 30px; }
+@media (max-width: 900px) {
+  .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .products-heading { align-items: start; flex-direction: column; }
+}
+@media (max-width: 620px) {
+  .products-heading > div { width: 100%; min-width: 0; }
+  .products-brand {
+    --brand-width: 100px;
+    margin-bottom: 0;
+  }
+  .products-heading small { margin: 19px 0 12px; }
+  .products-grid { grid-template-columns: 1fr; }
+  .products-heading h2 { font-size: clamp(42px, 13vw, 52px); }
+  .product-details { min-height: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #products.motion-ready .products-heading,
+  #products.motion-ready .product-card {
+    opacity: 0;
+    transform: translateY(48px);
   }
 }
