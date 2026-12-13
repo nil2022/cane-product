@@ -116,13 +116,27 @@ function pump(){
 function update(){
  const f=state.f,n=f<=229?Math.round(f):229+Math.round((f-229)*199/301)
  if(goal!==n){dir=Math.sign(n-goal);goal=n;pump();redraw()}
- const active=(f>51&&f<171)||f>=268;stage.classList.toggle('light',f>=171&&f<268);stage.classList.toggle('outdoor',f>=268)
+ const active=(f>51&&f<171)||f>=268;stage.classList.toggle('light',f>=171&&f<268);stage.classList.toggle('outdoor',f>=268);stage.classList.toggle('past-step1',f>51)
  stage.style.setProperty('--dark',active?1:0)
- $('nav').style.color=active?'#fffef5':'#143f13'
- $('.logo').style.color=f>51?'#fffef5':'#143f13'
+ $('nav').style.color=active?'#FFFEF5':'#194E16'
+ $('.logo').style.color=f>51?'#FFFEF5':'#194E16'
+ $('.logo').style.setProperty('--leaf',f>51?'#FFFEF5':'#468808')
  nav.forEach((btn,i)=>btn.style.setProperty('--p',clamp((f-[5,52,102,171,268,374,459][i])/[47,50,69,97,106,85,71][i])))
+ if(typeof updateActiveNav==='function')updateActiveNav()
+}
+const contact=$('#contact'),menu=$('.links'),toggle=$('.toggle'),menuItems=[...menu.querySelectorAll('button')]
+function updateActiveNav(){
+ const inContact=contact.getBoundingClientRect().top<=innerHeight*0.5
+ const activeIdx=inContact?3:state.f<52?0:state.f<171?1:2
+ menuItems.forEach((btn,i)=>{
+  const isActive=i===activeIdx
+  btn.classList.toggle('active',isActive)
+  if(isActive)btn.setAttribute('aria-current','location')
+  else btn.removeAttribute('aria-current')
+ })
 }
 fit();pump();update()
+window.addEventListener('scroll',updateActiveNav,{passive:true})
 const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:true,invalidateOnRefresh:true},onUpdate:update})
 tl.to(state,{f:end,duration:end-5},0)
 .to('.hint',{autoAlpha:0,y:32,duration:17},1)
@@ -149,7 +163,6 @@ function seek(i){halt();closeMenu();scrollTo({top:storyHeight()*(i===0?0:(marks[
 nav.forEach((b,i)=>b.onclick=()=>seek(i))
 $('.logo').onclick=$('.replay').onclick=()=>seek(0)
 $('.explore').onclick=()=>seek(1)
-const contact=$('#contact'),menu=$('.links'),toggle=$('.toggle')
 // Velocity is expressed in timeline frames/second, independent of viewport height.
 let rafMotion=0,lastTick=0,velocity=0,position=0,lastWheel=-Infinity,finger=null
 const physics=v=>v>0?{cap:34,gravity:20,gain:.30}:{cap:45,gravity:20,gain:.41}

@@ -1,38 +1,178 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cane. — Sweet by Nature</title>
-<link rel="preload" as="image" href="frames/5.webp?v=12">
-<link rel="stylesheet" href="style.css?v=16">
-<script defer src="gsap.min.js"></script><script defer src="ScrollTrigger.min.js"></script><script defer src="story.js?v=15"></script></head>
-<body><main><div class="stage">
-<canvas aria-label="Sugarcane stalks pass through a steel press. Fresh juice flows into a bottle."></canvas>
-<div class="shade"></div>
-<header><button class="logo" aria-label="Cane home"><svg viewBox="0 0 45 46"><path d="M22 44Q20 19 1 12Q1 37 22 44M25 41Q20 15 44 2Q46 30 25 41M18 19Q10 13 13 1Q26 7 20 24"/></svg>Cane.</button>
-<div class="links" role="navigation" aria-label="Main menu"><button data-go="0">Our story</button><button data-go="1">The process</button><button data-go="3">Our juice</button><button data-contact>Contact</button></div>
-<button class="toggle" aria-label="Open menu" aria-expanded="false">☰</button></header>
-<div class="intro"><h1>Sweet by Nature<span>.</span></h1><svg viewBox="0 0 60 60"><path d="M8 27L14 4M21 35L43 15M30 47L55 44" stroke="currentColor" fill="none" stroke-width="6" stroke-linecap="round"/></svg></div>
-<div class="hint"><b>Fresh sugarcane juice</b><button class="explore"><span class="mouse"></span>Scroll for your first sip <span>↓</span></button></div>
-<div class="chapter press"><small>02 &nbsp; / &nbsp; The press</small><h2>Give it a<br>squeeze.</h2></div>
-<div class="chapter pour"><small>03 &nbsp; / &nbsp; The pour</small><h2>Fresh off<br>the press.</h2></div>
-<div class="final"><div class="finish"><small>04 &nbsp; / &nbsp; The bottle</small><h2>Ready <br>to sip.</h2></div><div class="action"><b>Sugarcane juice</b><strong>₹60 <span>Introductory Price</span></strong><p class="tagline">Your thirst deserves better.<span>Your wallet does too.</span></p></div></div>
-<div class="chapter twist"><small>05 &nbsp; / &nbsp; The twist</small><h2>Twist <br>it open.</h2></div>
-<div class="chapter taste"><small>06 &nbsp; / &nbsp; First sip</small><h2>Take a <br>moment.</h2></div>
-<div class="chapter closeup"><small>07 &nbsp; / &nbsp; The finish</small><h2>Sweet. <br>Simple. <br>Cane.</h2><button class="replay pill">↺ &nbsp; Replay story</button></div>
-<nav aria-label="Story chapters"><button>The cane</button><button>The press</button><button>The pour</button><button>The bottle</button><button>The twist</button><button>First sip</button><button>The finish</button><button data-contact aria-label="Contact us"><span>Contact</span><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="18" height="14" rx="2"/><path d="m2 3 8 6 8-6"/></svg></button></nav>
-</div></main>
-<section id="contact" aria-labelledby="contactTitle">
-<div class="contact-copy"><small>Cane. &nbsp; / &nbsp; Contact</small>
-<h2 id="contactTitle">Get in touch.</h2>
-<p>Planning an event, stocking your café or curious about our juice? Tell us what you have in mind.</p>
-<button class="back" data-go="0">Back to the story</button></div>
-<div class="contact-panel">
-<form>
-<label>Your name<input required name="name" autocomplete="name" maxlength="80" placeholder="Full name" pattern=".*\S.*"></label>
-<label>Email<input required type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com"></label>
-<label>What’s this about?<select name="topic"><option>Product question</option><option>Bulk orders</option><option>Stock Cane.</option><option>Events</option><option>Feedback</option></select></label>
-<label>Message<textarea required minlength="5" maxlength="1500" rows="4" name="message" placeholder="How can we help?"></textarea></label>
-<input name="website" tabindex="-1" autocomplete="off" hidden>
-<p>We’ll save your details to respond to your enquiry.</p>
-<button class="pill" type="submit">Send enquiry</button>
-</form><p role="status" aria-live="polite"></p>
-</div></section></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cane. — Sweet by Nature</title>
+    <link rel="preload" as="image" href="frames/5.webp?v=12" />
+    <link rel="stylesheet" href="style.css?v=16" />
+    <script defer src="gsap.min.js"></script>
+    <script defer src="ScrollTrigger.min.js"></script>
+    <script defer src="story.js?v=15"></script>
+  </head>
+  <body>
+    <main>
+      <div class="stage">
+        <canvas
+          aria-label="Sugarcane stalks pass through a steel press. Fresh juice flows into a bottle."
+        ></canvas>
+        <div class="shade"></div>
+        <header>
+          <button class="logo" aria-label="Cane home">
+            <svg viewBox="0 0 80 52" aria-hidden="true">
+              <defs>
+                <mask id="cane-leaf-veins">
+                  <rect width="80" height="52" fill="#fff" />
+                  <path d="M34 34c-5-7-9-12-13-17" stroke="#000" stroke-width="1.6" stroke-linecap="round" />
+                  <path d="M40 31c6-10 14-18 24-23" stroke="#000" stroke-width="2" stroke-linecap="round" />
+                </mask>
+              </defs>
+              <g fill="var(--leaf,#468808)" mask="url(#cane-leaf-veins)">
+                <path d="M29 50c1-9 4-16 9-22l4 2c-4 6-7 12-8 21z" />
+                <path d="M36 36C24 35 16 26 17 12c12 2 20 11 19 24z" />
+                <path d="M39 34C38 17 50 5 72 2c-3 21-15 32-33 32z" />
+              </g>
+            </svg>Cane.
+          </button>
+          <div class="links" role="navigation" aria-label="Main menu">
+            <button data-go="0">Our story</button
+            ><button data-go="1">The process</button
+            ><button data-go="3">Our juice</button
+            ><button data-contact>Contact</button>
+          </div>
+          <button class="toggle" aria-label="Open menu" aria-expanded="false">
+            ☰
+          </button>
+        </header>
+        <div class="intro">
+          <h1>Sweet by Nature<span>.</span></h1>
+          <svg viewBox="0 0 60 60">
+            <path
+              d="M8 27L14 4M21 35L43 15M30 47L55 44"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <div class="hint">
+          <b>Fresh sugarcane juice</b
+          ><button class="explore">
+            <span class="mouse"></span>Scroll for your first sip <span>↓</span>
+          </button>
+        </div>
+        <div class="chapter press">
+          <small>02 &nbsp; / &nbsp; The press</small>
+          <h2>Give it a<br />squeeze.</h2>
+        </div>
+        <div class="chapter pour">
+          <small>03 &nbsp; / &nbsp; The pour</small>
+          <h2>Fresh off<br />the press.</h2>
+        </div>
+        <div class="final">
+          <div class="finish">
+            <small>04 &nbsp; / &nbsp; The bottle</small>
+            <h2>Ready <br />to sip.</h2>
+          </div>
+          <div class="action">
+            <b>Sugarcane juice</b
+            ><strong>₹60 <span>Introductory Price</span></strong>
+            <p class="tagline">
+              Your thirst deserves better.<span>Your wallet does too.</span>
+            </p>
+          </div>
+        </div>
+        <div class="chapter twist">
+          <small>05 &nbsp; / &nbsp; The twist</small>
+          <h2>Twist <br />it open.</h2>
+        </div>
+        <div class="chapter taste">
+          <small>06 &nbsp; / &nbsp; First sip</small>
+          <h2>Take a <br />moment.</h2>
+        </div>
+        <div class="chapter closeup">
+          <small>07 &nbsp; / &nbsp; The finish</small>
+          <h2>Sweet. <br />Simple. <br />Cane.</h2>
+          <button class="replay pill">↺ &nbsp; Replay story</button>
+        </div>
+        <nav aria-label="Story chapters">
+          <button>The cane</button><button>The press</button
+          ><button>The pour</button><button>The bottle</button
+          ><button>The twist</button><button>First sip</button
+          ><button>The finish</button
+          ><button data-contact aria-label="Contact us">
+            <span>Contact</span
+            ><svg
+              width="20"
+              height="16"
+              viewBox="0 0 20 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            >
+              <rect x="1" y="1" width="18" height="14" rx="2" />
+              <path d="m2 3 8 6 8-6" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </main>
+    <section id="contact" aria-labelledby="contactTitle">
+      <div class="contact-copy">
+        <small>Cane. &nbsp; / &nbsp; Contact</small>
+        <h2 id="contactTitle">Get in touch.</h2>
+        <p>
+          Planning an event, stocking your café or curious about our juice? Tell
+          us what you have in mind.
+        </p>
+        <button class="back" data-go="0">Back to the story</button>
+      </div>
+      <div class="contact-panel">
+        <form>
+          <label
+            >Your name<input
+              required
+              name="name"
+              autocomplete="name"
+              maxlength="80"
+              placeholder="Full name"
+              pattern=".*\S.*"
+          /></label>
+          <label
+            >Email<input
+              required
+              type="email"
+              name="email"
+              autocomplete="email"
+              maxlength="254"
+              placeholder="you@example.com"
+          /></label>
+          <label
+            >What’s this about?<select name="topic">
+              <option>Product question</option>
+              <option>Bulk orders</option>
+              <option>Stock Cane.</option>
+              <option>Events</option>
+              <option>Feedback</option>
+            </select></label
+          >
+          <label
+            >Message<textarea
+              required
+              minlength="5"
+              maxlength="1500"
+              rows="4"
+              name="message"
+              placeholder="How can we help?"
+            ></textarea>
+          </label>
+          <input name="website" tabindex="-1" autocomplete="off" hidden />
+          <p>We’ll save your details to respond to your enquiry.</p>
+          <button class="pill" type="submit">Send enquiry</button>
+        </form>
+        <p role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </body>
+</html>
