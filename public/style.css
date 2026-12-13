@@ -608,7 +608,7 @@ textarea {
 .contact-logo {
   --leaf: #468808;
   color: #194E16;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 .contact-copy small {
   margin-bottom: 24px;
@@ -644,7 +644,7 @@ textarea {
     gap: 32px;
   }
   .contact-logo {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
   .contact-copy h2 {
     max-width: none;
