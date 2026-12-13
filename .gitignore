@@ -5,3 +5,6 @@ node_modules/
 data/
 .env*.local
 .env
+
+.vercel
+.env*
