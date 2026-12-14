@@ -9,5 +9,12 @@ export default function manifest() {
     display: "standalone",
     background_color: "#194E16",
     theme_color: "#194E16",
+    icons: [
+      {
+        src: "/icon.png",
+        sizes: "256x256",
+        type: "image/png",
+      },
+    ],
   };
 }
